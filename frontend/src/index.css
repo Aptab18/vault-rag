@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background-dark text-white;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    margin: 0;
+    padding: 0;
+  }
+  
+  * {
+    box-sizing: border-box;
+  }
+}
+
+@layer components {
+  /* Chat Message Styles */
+  .chat-message {
+    @apply p-4 rounded-lg mb-4 max-w-4xl mx-auto;
+  }
+  
+  .user-message {
+    @apply bg-primary-600 text-white shadow-lg shadow-primary-600/20;
+  }
+  
+  .ai-message {
+    @apply bg-background-card border border-primary-500/20 text-gray-200;
+  }
+  
+  /* Sidebar Styles */
+  .sidebar-item {
+    @apply p-3 rounded-lg cursor-pointer transition-all duration-200 text-gray-400 hover:bg-primary-500/10 hover:text-white;
+  }
+  
+  .sidebar-item.active {
+    @apply bg-primary-600 text-white shadow-md shadow-primary-600/30;
+  }
+
+  /* Custom Scrollbar for Chat & Sidebar */
+  .custom-scrollbar::-webkit-scrollbar,
+  .sidebar-container::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-track,
+  .sidebar-container::-webkit-scrollbar-track {
+    @apply bg-background-dark;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb,
+  .sidebar-container::-webkit-scrollbar-thumb {
+    @apply bg-primary-600/40 rounded-full border-2 border-background-dark;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover,
+  .sidebar-container::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-500;
+  }
+}
